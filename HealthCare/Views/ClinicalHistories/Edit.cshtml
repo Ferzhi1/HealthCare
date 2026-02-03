@@ -1,0 +1,41 @@
+﻿@model HealthCare.Models.ClinicalHistory
+
+<h2>Edit Clinical History</h2>
+<hr />
+
+<form asp-action="Edit" method="post">
+    @Html.AntiForgeryToken()
+
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="PatientId" />
+
+    <div class="mb-3">
+        <label asp-for="BloodType" class="form-label"></label>
+        <input asp-for="BloodType" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Allergies" class="form-label"></label>
+        <textarea asp-for="Allergies" class="form-control" rows="2"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="MedicalConditions" class="form-label"></label>
+        <textarea asp-for="MedicalConditions" class="form-control" rows="2"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="FamilyMedicalHistory" class="form-label"></label>
+        <textarea asp-for="FamilyMedicalHistory" class="form-control" rows="2"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Observations" class="form-label"></label>
+        <textarea asp-for="Observations" class="form-control" rows="3"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-success">Save</button>
+    <a asp-controller="Patients" asp-action="Index" class="btn btn-secondary">
+        Back
+    </a>
+</form>

@@ -1,0 +1,52 @@
+﻿@model IEnumerable<HealthCare.Models.Patient>
+
+<h2>Patients</h2>
+
+<a asp-action="Create" class="btn btn-primary mb-3">New Patient</a>
+<a asp-action="Index" asp-controller="Doctors" class="btn btn-success mb-3">New Doctor</a>
+<a asp-action="Index" asp-controller="Appointments" class="btn btn-success mb-3">New Appointment</a>
+
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>PhoneNumber</th>
+            <th>DateOfBirth</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var patient in Model)
+        {
+            <tr>
+                <td>@patient.Name</td>
+                <td>@patient.Email</td>
+                <td>@patient.PhoneNumber</td>
+                <td>@patient.DateOfBirth.ToShortDateString()</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@patient.Id" class="btn btn-info btn-sm">Details</a>
+                    <a asp-action="Edit" asp-route-id="@patient.Id" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@patient.Id" class="btn btn-danger btn-sm">Delete</a>
+                    <a asp-controller="ClinicalHistories"
+                       asp-action="Edit"
+                       asp-route-patientId="@patient.Id"
+                       class="btn btn-secondary btn-sm">
+                        Clinical History
+                    </a>
+                    <a asp-controller="ClinicalHistories"
+                       asp-action="Details"
+                       asp-route-patientId="@patient.Id"
+                       class="btn btn-info btn-sm">
+                        Clinical History
+                    </a>
+
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+

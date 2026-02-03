@@ -1,0 +1,38 @@
+﻿@model HealthCare.Models.Doctor
+
+@{
+    ViewData["Title"] = "Add New Doctor";
+}
+
+<h2>Add New Doctor</h2>
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" placeholder="Enter doctor's name" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="LicenseNumber" class="form-label"></label>
+        <input asp-for="LicenseNumber" class="form-control" placeholder="Enter license number" />
+        <span asp-validation-for="LicenseNumber" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="SpecialityId" class="form-label">Speciality</label>
+        <select asp-for="SpecialityId" class="form-select"
+                asp-items="ViewBag.Specialities">
+            <option value="">-- Select Speciality --</option>
+        </select>
+        <span asp-validation-for="SpecialityId" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Save Doctor</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

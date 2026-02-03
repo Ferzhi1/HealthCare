@@ -1,0 +1,41 @@
+﻿@model IEnumerable<HealthCare.Models.Doctor>
+
+@{
+    ViewData["Title"] = "Doctors";
+}
+
+<h1>Doctors</h1>
+
+<p>
+    <a class="btn btn-primary" asp-action="Create">Add New Doctor</a>
+</p>
+<p>
+    <a class="btn btn-primary" asp-controller="Speciality" asp-action="Index">View Specialities</a>
+</p>
+
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>License Number</th>
+            <th>Speciality</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var doctor in Model)
+        {
+            <tr>
+                <td>@doctor.Name</td>
+                <td>@doctor.LicenseNumber</td>
+                <td>@doctor.SpecialityId</td>
+                <td>
+                    <a class="btn btn-info btn-sm" asp-action="Details" asp-route-id="@doctor.Id">Details</a>
+                    <a class="btn btn-warning btn-sm" asp-action="Edit" asp-route-id="@doctor.Id">Edit</a>
+                    <a class="btn btn-danger btn-sm" asp-action="Delete" asp-route-id="@doctor.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

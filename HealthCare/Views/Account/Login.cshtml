@@ -1,0 +1,33 @@
+﻿@model HealthCare.Models.Login
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<h2>Iniciar sesión</h2>
+
+<form asp-action="Login" method="post">
+    <div class="form-group">
+        <label asp-for="Email"></label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Password"></label>
+        <input asp-for="Password" type="password" class="form-control" />
+        <span asp-validation-for="Password" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Ingresar</button>
+</form>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <p class="text-danger">Correo o contraseña incorrectos</p>
+}
+
+<hr />
+
+<p>¿No tienes una cuenta?</p>
+<a asp-controller="Account" asp-action="Register" class="btn btn-outline-primary">Registrarse</a>

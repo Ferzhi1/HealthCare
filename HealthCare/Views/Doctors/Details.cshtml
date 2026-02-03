@@ -1,0 +1,52 @@
+﻿@model HealthCare.Models.Doctor
+
+@{
+    ViewData["Title"] = "Doctor Details";
+}
+
+<h2>Doctor Details</h2>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <h5 class="card-title">@Model.Name</h5>
+        <p class="card-text"><strong>License Number:</strong> @Model.LicenseNumber</p>
+        <p class="card-text"><strong>Speciality:</strong> @Model.SpecialityId</p>
+        <p class="card-text"><strong>Created At:</strong> @Model.CreatedAt.ToString("dd/MM/yyyy")</p>
+        <p class="card-text"><strong>Status:</strong> @(Model.Active ? "Active" : "Inactive")</p>
+    </div>
+</div>
+
+<h4>Appointments</h4>
+
+@if (Model.Appointments != null && Model.Appointments.Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Patient</th>
+                <th>Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var appointment in Model.Appointments)
+            {
+                <tr>
+                    <td>@appointment.Patient?.Name</td>
+                    <td>@appointment.Date.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@appointment.Status</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No appointments found for this doctor.</p>
+}
+
+<p>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit Doctor</a>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</p>
+

@@ -1,0 +1,33 @@
+﻿@model HealthCare.Models.ClinicalHistory
+
+<h2>Clinical History Details</h2>
+<hr />
+
+<div class="card">
+    <div class="card-body">
+
+        <p><strong>Patient:</strong> @Model.Patient.Name</p>
+        <p><strong>Blood Type:</strong> @Model.BloodType</p>
+        <p><strong>Allergies:</strong> @Model.Allergies</p>
+        <p><strong>Chronic Diseases:</strong> @Model.FamilyMedicalHistory</p>
+        <p><strong>Observations:</strong> @Model.Observations</p>
+
+    </div>
+</div>
+
+<br />
+
+<a asp-controller="ClinicalHistories"
+   asp-action="Edit"
+   asp-route-patientId="@Model.PatientId"
+   class="btn btn-warning">
+    Edit
+</a>
+
+<a asp-controller="Patients"
+   asp-action="Index"
+   class="btn btn-secondary">
+    Back
+</a>
+
+

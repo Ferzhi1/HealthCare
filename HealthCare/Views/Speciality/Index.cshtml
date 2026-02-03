@@ -1,0 +1,32 @@
+﻿@model IEnumerable<HealthCare.Models.Speciality>
+
+@{
+    ViewData["Title"] = "Specialities";
+}
+
+<h2>Specialities</h2>
+
+<a asp-action="Create" class="btn btn-primary mb-3">New Speciality</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var speciality in Model)
+        {
+            <tr>
+                <td>@speciality.Name</td>
+                <td>
+                   
+                    <a asp-action="Edit" asp-route-id="@speciality.Id" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@speciality.Id" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
